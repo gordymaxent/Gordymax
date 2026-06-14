@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gordymax | Director of Photography & Cinematography</title>
+    <style>
+        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        :root {
+            --bg-deep: #0a080c;        /* Pitch black with a hint of midnight purple */
+            --bg-surface: #120f17;     /* Clean dark surface card color */
+            --accent-purple: #4a285a;  /* Core brand violet from the logo */
+            --accent-glow: #6c3b83;    /* Hover state purple glow */
+            --text-main: #f5f2f7;      /* Crisp off-white for zero eye strain */
+            --text-muted: #8e8995;     /* Cinematic slate gray for subtext */
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        /* --- HEADER / NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 4%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(10, 8, 12, 0.95) 0%, rgba(10, 8, 12, 0) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .main-logo-img {
+            height: 160px;
+            width: 160px;
+            object-fit: contain;
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-main);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* --- HERO / SHOWREEL SECTION --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-video-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-video-native {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0.35;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, var(--bg-deep) 10%, rgba(10, 8, 12, 0.4) 50%, var(--bg-deep) 90%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 1rem;
+        }
+
+        .hero-title h2 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5em;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-play {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem 2.5rem;
+            background-color: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-play svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-play:hover {
+            border-color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 30px rgba(108, 59, 131, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* --- SECTION BASE UTILITIES --- */
+        .section-container {
+            padding: 8rem 4% 4rem 4%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        /* --- CINEMATIC WORKS GRID --- */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 4rem;
+        }
+
+        @media (min-width: 900px) {
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+            }
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-top: 41.84%; /* 2.39:1 Anamorphic Format */
+            background-color: #1a1720;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+        }
+
+        .thumbnail-fallback {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .project-card:hover .thumbnail-fallback {
+            transform: scale(1.03);
+        }
+
+        .play-overlay-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(10, 8, 12, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            transition: var(--transition-smooth);
+        }
+
+        .project-card:hover .play-overlay-icon {
+            background: var(--text-main);
+            color: var(--bg-deep);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .project-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .project-spec-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .spec-item span {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* --- PRODUCTION SERVICES & CREW SECTION --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .service-card {
+            background-color: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 4px;
+            padding: 3rem 2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            border-color: rgba(108, 59, 131, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent-glow);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .crew-assignment {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 1rem;
+        }
+
+        .crew-assignment span {
+            display: block;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-top: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- PROFILE / ABOUT --- */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 900px) {
+            .about-layout {
+                grid-template-columns: 2fr 3fr;
+                gap: 6rem;
+            }
+        }
+
+        .about-portrait {
+            position: relative;
+            width: 100%;
+            background-color: var(--bg-surface);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 0 20px rgba(108, 59, 131, 0.15);
+        }
+
+        .portrait-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            filter: grayscale(15%) contrast(105%) brightness(95%);
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .about-content p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- CONTACT / INQUIRIES --- */
+        .contact-layout {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+
+        .contact-layout h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .contact-layout p {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .email-link {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            font-weight: 500;
+            color: var(--text-main);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .email-link:hover {
+            color: var(--text-main);
+            border-bottom-color: var(--text-main);
+            text-shadow: 0 0 20px rgba(108, 59, 131, 0.6);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem 4%;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+        }
+
+        @media (min-width: 600px) {
+            footer {
+                flex-direction: row;
+            }
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        /* --- MODAL FOR VIDEO REEL VIEWING --- */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(6, 4, 8, 0.98);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 1200px;
+            aspect-ratio: 16/9;
+            background: #000;
+            position: relative;
+        }
+
+        .modal-video-native {
+            width: 100%;
+            height: 100%;
+            display: block;
+            background-color: #000;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #fff;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="Full logo 2024.png" alt="Gordymax Logo" class="main-logo-img">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#reel" class="active">Reel</a></li>
+                <li><a href="#works">Works</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="reel" class="hero">
+        <div class="hero-video-wrapper">
+            <video autoplay loop muted playsinline class="hero-video-native">
+                <source src="Gordymax Showreel 2025.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-title">
+                <h2>Cinematography Portfolio</h2>
+            </div>
+            <button class="btn-play" onclick="openNativeModal('Gordymax Showreel 2025.mp4')">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                Play Showreel
+            </button>
+        </div>
+    </section>
+
+    <section id="works" class="section-container">
+        <div class="section-header">
+            <h2>Selected Works</h2>
+            <p>Narrative & Commercial Frames</p>
+        </div>
+
+        <div class="works-grid">
+            <div class="project-card" onclick="openNativeModal('The Apology.mp4')">
+                <div class="video-container">
+                    <div class="thumbnail-fallback" style="background-image: linear-gradient(to bottom, rgba(10,8,12,0.1), rgba(10,8,12,0.6)), url('The Aplogy Thumbnail.jpg');">
+                        <div class="play-overlay-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-meta">
+                    <div class="project-title">THE APOLOGY</div>
+                    <div class="project-spec-strip">
+                        <div class="spec-item">Client: <span>Gentle's Cookhouse</span></div>
+                        <div class="spec-item">Category: <span>Commercial / Partnership Advertisement</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openNativeModal('Books&Rhymes Season 1 Trailer.mp4')">
+                <div class="video-container">
+                    <div class="thumbnail-fallback" style="background-image: linear-gradient(to bottom, rgba(10,8,12,0.1), rgba(10,8,12,0.6)), url('Books&Rhymes Season 1 Trailer thumb.jpg');">
+                        <div class="play-overlay-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-meta">
+                    <div class="project-title">BOOKS & RHYMES</div>
+                    <div class="project-spec-strip">
+                        <div class="spec-item">Client: <span>Abafofro tv</span></div>
+                        <div class="spec-item">Category: <span>Television Series</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section-container" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 8rem;">
+        <div class="section-header">
+            <h2>Production Capabilities</h2>
+            <p>End to End On Set Services</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">01 / Imagery</div>
+                <h3>Cinematography</h3>
+                <p>Architecting tone, lighting texture, dynamic camera movement, and specialized anamorphic lens configurations tailored precisely to the narrative script layout.</p>
+                <div class="crew-assignment">
+                    Director of Photography
+                    <span>Kofi Bampo (Gordymax)</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">02 / Execution</div>
+                <h3>Producer Services</h3>
+                <p>Overseeing high end physical logistics, casting, scheduling, and standard budget scaling workflows to keep independent narratives perfectly on track.</p>
+                <div class="crew-assignment">
+                    Lead Producer
+                    <span>Judy Howard</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">03 / Architecture</div>
+                <h3>Gaffer & Grip</h3>
+                <p>Executing detailed electrical distribution, lighting setups, diffusion rigs, and structural camera grip movement tracking to realize the DP’s precise contrast levels.</p>
+                <div class="crew-assignment">
+                    Gaffer / Key Grip
+                    <span>Samuel Amanor (Kwesi Black)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-container" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 8rem;">
+        <div class="about-layout">
+            
+            <div class="about-portrait" style="position: relative; width: 100%; padding-top: calc((2152 / 1930) * 100%); background-color: var(--bg-surface); border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 0 20px rgba(108, 59, 131, 0.15);">
+                <img src="Portrait Of Me.jpg" alt="Kofi Bampo" class="portrait-img" width="1930" height="2152" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; object-fit: cover; filter: grayscale(15%) contrast(105%) brightness(95%);">
+            </div>
+            
+            <div class="about-content">
+                <div class="section-header" style="margin-bottom: 2rem;">
+                    <p style="text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.85rem; color: var(--text-muted);">The Creative Mind</p>
+                    <h2 style="font-size: 2.2rem; font-weight: 600; margin-top: 0.5rem; letter-spacing: -0.02em;">About Gordymax</h2>
+                </div>
+                <h3>Kofi Bampo is a narrative and commercial cinematographer working under the professional moniker Gordymax.</h3>
+                <p>Approaching filmmaking with an intentional, artistic lens, my work prioritizes story over simple technical capture. From delicate low light atmosphere to striking high contrast commercial framing, I map camera composition directly to human emotion.</p>
+                <p>Backed by a collaborative, elite production crew—including Producer Judy Howard and Gaffer Samuel Amanor (Kwesi Black)—we provide full scale technical execution from screenplays to final master layouts.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="section-container" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 8rem; padding-bottom: 8rem;">
+        <div class="contact-layout">
+            <p style="text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Available Globally</p>
+            <h3>Start a Project</h3>
+            <p>For script submissions, booking configurations, or production partnerships:</p>
+            <a href="mailto:info@gordymax.com" class="email-link">info@gordymax.com</a>
+        </div>
+    </section>
+
+    <footer>
+        <div>&copy; 2026 Gordymax. All Rights Reserved.</div>
+        <div class="social-links">
+            <a href="https://vimeo.com/user65828872" target="_blank">Vimeo</a>
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+        </div>
+    </footer>
+
+    <div id="videoModal" class="modal" onclick="closeNativeModal()">
+        <button class="modal-close">Close ✕</button>
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <video id="modalNativePlayer" controls class="modal-video-native">
+                <source id="modalVideoSource" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        const modalElement = document.getElementById('videoModal');
+        const nativePlayer = document.getElementById('modalNativePlayer');
+        const playerSource = document.getElementById('modalVideoSource');
+
+        function openNativeModal(videoFilePath) {
+            playerSource.src = videoFilePath;
+            playerSource.type = 'video/mp4'; 
+            
+            modalElement.classList.add('active');
+            nativePlayer.load(); 
+            nativePlayer.play().catch(error => {
+                console.log("Playback engine tracking:", error);
+            });
+        }
+
+        function closeNativeModal() {
+            modalElement.classList.remove('active');
+            nativePlayer.pause();
+            playerSource.src = ''; 
+        }
+
+        window.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeNativeModal();
+            }
+        });
+
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
